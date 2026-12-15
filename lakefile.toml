@@ -1,0 +1,26 @@
+# Indexer / root view of the Lake project that lives in `lean/`.
+#
+# Real builds and ComparatorChallenges run in `lean/` via lakefile.lean.
+# Lake forbids lakefile.lean and lakefile.toml in the same directory, and
+# octo's discover-build-targets only parses lakefile.toml, so the TOML view
+# lives here at the repository root (srcDir = "lean").
+#
+# Hard rules for indexing (do not weaken):
+# 1. Only declare OAI. Omit ComparatorChallenges.
+# 2. Keep lean-toolchain and lake-manifest.json identical to `lean/`.
+# 3. Point octo --folder at this repository root, never at `lean/`
+#    (lean/ has only lakefile.lean, which discover cannot parse).
+# 4. Pinned targets: `.axiomatic/search_lean/config.yaml`. After
+#    `octo search discover-build-targets --force`, restore that file.
+name = "OAI"
+defaultTargets = ["OAI"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "OAI"
+srcDir = "lean"
+globs = ["OAI.*"]
