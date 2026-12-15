@@ -1,0 +1,9 @@
+# Octo local index targets. Keep this list small and clash-free.
+# - Index OAI only.
+# - Never include ComparatorChallenges.
+# - Lake project for humans/CI remains lean/ (lakefile.lean).
+# Re-running `octo search discover-build-targets --force` rewrites this file;
+# restore this list afterwards.
+search_lean:
+  build_targets:
+    - OAI
